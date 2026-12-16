@@ -160,6 +160,7 @@ footer code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--
 .wahl{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:14px;background:rgba(14,16,25,.92);border:1px solid rgba(235,219,206,.3);border-radius:40px;padding:8px 10px 8px 22px;font-size:14px;color:var(--creme);white-space:nowrap}
 .wahl button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(235,219,206,.3);font-size:16px}
 .wahl button:hover{background:rgba(235,219,206,.12)}
+@media(max-width:560px){.wahl{left:12px;right:12px;transform:none;white-space:normal;font-size:13px;padding:8px 8px 8px 16px;justify-content:space-between}}
 /* ---------- Grossansicht ---------- */
 .gross{position:fixed;inset:0;background:rgba(8,9,15,.95);display:flex;align-items:center;justify-content:center;padding:32px;z-index:20;cursor:zoom-out;opacity:0;pointer-events:none;transition:opacity .35s}
 .gross.auf{opacity:1;pointer-events:auto}
@@ -309,7 +310,7 @@ footer code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--
   <div class="rahmen">
     <span class="marke">Schritt 04</span>
     <h2>Aus Bildern werden Clips</h2>
-    <p class="satz">Jedes Szenenbild ist das erste Bild seines Clips. Erste Runde: Kling 3.0 Turbo, 1080p, 5 Sekunden, 10 Credits je Clip. Wo eine Handlung zu sehen sein muss (Tür auf und Fuss auf den Kies, Vorhang aufziehen), gibt MiniMax H3 Start- und Endbild vor, ebenfalls 10 Credits. Das Handy zeigt die acht Clips am Stück, gekürzt auf die Zeiten aus dem Szenenplan, mit Annas ganzem Text als Untertitel. Die Untertitel sind gleichmässig über die 14 Sekunden verteilt, die echten Zeiten kommen erst mit ihrer Aufnahme.</p>
+    <p class="satz">Die Szenenbilder 1, 2, 4, 5, 6 und 7 sind das erste Bild ihres Clips, die Bilder 3 und 8 das letzte: Dort beginnt der Clip mit geschlossener Autotür und an der offenen Zimmertür. Szene 1 zeigt noch keinen Clip, er entsteht aus der Sofa-Fassung, die Robert wählt; bis dahin läuft im Handy das erste Sofa. Erste Runde: Kling 3.0 Turbo, 1080p, 5 Sekunden, 10 Credits je Clip. Wo eine Handlung zu sehen sein muss (Tür auf und Fuss auf den Kies, Vorhang aufziehen), gibt MiniMax H3 Start- und Endbild vor, ebenfalls 10 Credits. Das Handy zeigt die acht Clips am Stück, gekürzt auf die Zeiten aus dem Szenenplan, mit Annas ganzem Text als Untertitel. Die Untertitel sind gleichmässig über die 14 Sekunden verteilt, die echten Zeiten kommen erst mit ihrer Aufnahme.</p>
     <div class="clipraum">
       <div class="regeln">
         <div class="kipp"><h3>Nur die Bewegung beschreiben</h3><p>Das Standbild ist schon da. Der Prompt sagt nur, was sich bewegt und wie die Kamera fährt: «die Tür schwingt auf, die Kamera fährt langsam tiefer».</p></div>
@@ -444,7 +445,7 @@ footer code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--
     function an(){if(!v.getAttribute('src'))v.src=s.getAttribute('data-clip');try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});v.classList.add('laeuft')}
     function aus(){v.pause();v.classList.remove('laeuft')}
     v.addEventListener('error',function(){v.classList.remove('laeuft')});
-    if(maus){s.addEventListener('pointerenter',an);s.addEventListener('pointerleave',aus)}
+    if(maus&&s.getAttribute('data-clip')){s.addEventListener('pointerenter',an);s.addEventListener('pointerleave',aus)}
   });
 
   // Grossansicht für Bilder und Clips
@@ -468,6 +469,7 @@ footer code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--
   document.getElementById('wahlzurueck').addEventListener('click',function(){sofa(si-1)});
   addEventListener('keydown',function(e){if(g.classList.contains('auf'))return;if(e.key==='ArrowRight')sofa(si+1);if(e.key==='ArrowLeft')sofa(si-1)});
   sofa(0);
+  var wahl=document.getElementById('wahl');function wahlZeigen(){var r=document.getElementById('s3').getBoundingClientRect();wahl.style.display=(r.top<innerHeight&&r.bottom>0)?'':'none'}addEventListener('scroll',wahlZeigen,{passive:true});wahlZeigen();
   // Handy-Vorschau: spielt, sobald sie im Bild ist, mit Untertiteln
   var vs=document.getElementById('vorschau'),ut=document.getElementById('untertitel'),uh=document.getElementById('uhr'),halter=document.querySelector('.handy-halter'),spielt=false;
   function handy(){var r=halter.getBoundingClientRect(),drin=r.top<innerHeight*.85&&r.bottom>innerHeight*.15;if(drin&&!spielt){spielt=true;var p=vs.play();if(p&&p.catch)p.catch(function(){spielt=false})}else if(!drin&&spielt){spielt=false;vs.pause()}}
