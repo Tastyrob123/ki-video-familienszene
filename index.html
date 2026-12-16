@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Familienszene im KI-Video · Ablauf mit Higgsfield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--tief:#111421;--navy:#1f213b;--schiefer:#1f212c;--taupe:#9e947f;--creme:#ebdbce;--rot:#ff3132;--weiss:#fff;--linie:rgba(255,255,255,.12);--leise:rgba(255,255,255,.66)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--tief);color:var(--weiss);font-family:Montserrat,system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body.wartet{opacity:0}
+body.da{opacity:1}
+@keyframes rueckfall{to{opacity:1}}
+body.wartet{animation:rueckfall 0s 2.5s forwards}
+img{display:block;max-width:100%}
+a{color:inherit}
+.rahmen{max-width:1360px;margin:0 auto;padding:0 48px}
+section{padding:110px 0;border-top:1px solid var(--linie)}
+section.hell{background:var(--schiefer)}
+h1{font-weight:400;font-size:clamp(40px,8vw,118px);overflow-wrap:break-word;hyphens:auto;line-height:1;letter-spacing:-.025em}
+h2{font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.08;letter-spacing:-.02em;margin-bottom:26px}
+h3{font-weight:500;font-size:19px;line-height:1.35;margin-bottom:8px}
+p+p{margin-top:14px}
+.satz{font-size:20px;color:var(--leise);max-width:760px}
+.nr{font-weight:500;font-size:15px;color:var(--taupe);display:block;margin-bottom:14px;letter-spacing:.04em}
+strong{font-weight:500}
+
+/* Hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;padding:90px 0;border-top:0}
+.hero .satz{margin-top:34px}
+.hero-bild{border-radius:18px;overflow:hidden;aspect-ratio:9/16;max-height:82vh;justify-self:end}
+.hero-bild img{width:100%;height:100%;object-fit:cover}
+.eckdaten{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border:1px solid var(--linie);border-radius:14px;overflow:hidden;max-width:760px}
+.eckdaten div{padding:20px 22px;border-right:1px solid var(--linie)}
+.eckdaten div:last-child{border-right:0}
+.eckdaten b{display:block;font-weight:400;font-size:30px;line-height:1.1}
+.eckdaten span{font-size:14px;color:var(--leise)}
+
+/* Ablauf */
+.schritte{display:grid;grid-template-columns:1fr;gap:12px;margin-top:48px}
+.schritt{background:var(--navy);border-radius:16px;padding:26px 30px;display:grid;grid-template-columns:70px 260px 1fr 280px;gap:24px;align-items:center;text-decoration:none;transition:transform .25s}
+.schritt:hover{transform:translateX(6px)}
+.schritt .nr{margin:0;font-size:28px;font-weight:300;color:var(--creme)}
+.schritt h3{font-size:22px;margin:0}
+.schritt p{font-size:16px;color:var(--leise)}
+.schritt .fuss{font-size:14px;text-align:right}
+.punkt{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rot);margin-right:8px;vertical-align:middle}
+
+/* Zitat + Tabelle */
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.tafel{background:var(--navy);border-radius:16px;padding:32px}
+.tafel h3{margin-bottom:14px}
+.zitat{font-size:19px;line-height:1.55}
+.zitat em{font-style:normal;color:var(--creme)}
+.quelle{font-size:14px;color:var(--leise);margin-top:16px}
+table{width:100%;border-collapse:collapse;margin-top:40px;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linie);vertical-align:top}
+th{font-weight:500;color:var(--taupe);font-size:14px}
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.plan div{background:var(--navy);border-radius:14px;padding:22px 22px 24px;display:flex;flex-direction:column}
+.plan .zeit{font-size:13px;color:var(--taupe);font-weight:500;margin-bottom:8px}
+.plan h3{font-size:17px}
+.plan p{font-size:14px;color:var(--leise);flex:1}
+.plan .off{font-size:14px;color:var(--creme);margin-top:12px;padding-top:10px;border-top:1px solid var(--linie)}
+
+/* Boards */
+.zwischen{font-size:21px;font-weight:400;margin:64px 0 22px}
+.raster3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.karte{background:var(--navy);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.karte button{all:unset;cursor:zoom-in;display:block}
+.karte img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.karte button:hover img{transform:scale(1.03)}
+.karte .text{padding:22px 24px 26px;flex:1}
+.karte p{font-size:15px;color:var(--leise)}
+.liste{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.liste li{background:var(--navy);border-radius:14px;padding:22px 24px;font-size:15px;color:var(--leise)}
+.liste li b{display:block;color:var(--weiss);font-weight:500;font-size:16px;margin-bottom:6px}
+
+/* Szenen */
+.raster4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.szene{background:var(--navy);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.szene button{all:unset;cursor:zoom-in;display:block;overflow:hidden}
+.szene img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .4s}
+.szene button:hover img{transform:scale(1.03)}
+.szene .text{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
+.szene .zeit{font-size:13px;color:var(--taupe);font-weight:500;margin-bottom:6px}
+.szene h3{font-size:17px}
+.szene p{font-size:14px;color:var(--leise);flex:1}
+.szene .vorlagen{font-size:13px;color:var(--leise);margin-top:12px;padding-top:10px;border-top:1px solid var(--linie)}
+
+/* Regeln, Kosten, Checkliste */
+.regeln{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.regeln div{background:var(--navy);border-radius:14px;padding:24px}
+.regeln p{font-size:15px;color:var(--leise)}
+.check{counter-reset:c;list-style:none;margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.check li{counter-increment:c;background:var(--navy);border-radius:14px;padding:24px 26px 24px 78px;position:relative;font-size:15px;color:var(--leise)}
+.check li::before{content:counter(c);position:absolute;left:26px;top:20px;font-size:30px;font-weight:300;color:var(--creme);line-height:1}
+.check li b{display:block;color:var(--weiss);font-weight:500;font-size:16px;margin-bottom:4px}
+.kosten td:last-child,.kosten th:last-child{text-align:right;white-space:nowrap}
+.kosten tr.summe td{font-weight:500;color:var(--weiss);border-bottom:0}
+.kosten td:first-child{width:auto;font-weight:300}
+.kosten td:nth-child(2){width:auto;white-space:normal;color:var(--leise)}
+footer{padding:56px 0 70px;border-top:1px solid var(--linie);font-size:14px;color:var(--leise)}
+footer code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--creme)}
+
+.auftritt{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.auftritt.sichtbar{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.auftritt{opacity:1;transform:none;transition:none}}
+/* Grossansicht */
+.gross{position:fixed;inset:0;background:rgba(10,11,18,.94);display:none;align-items:center;justify-content:center;padding:32px;z-index:10;cursor:zoom-out}
+.gross.auf{display:flex}
+.gross img{max-width:100%;max-height:100%;border-radius:10px}
+
+@media (max-width:1100px){
+  .schritt{grid-template-columns:56px 1fr;gap:6px 18px}
+  .schritt p,.schritt .fuss{grid-column:2;text-align:left}
+  .raster4,.plan{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .rahmen{padding:0 22px}
+  section{padding:72px 0}
+  .hero{grid-template-columns:1fr;min-height:auto;gap:40px}
+  .hero-bild{justify-self:stretch;max-height:none}
+  .zwei,.raster3,.liste,.regeln,.check,.plan{grid-template-columns:1fr}
+  .eckdaten{grid-template-columns:1fr}
+  .eckdaten div{border-right:0;border-bottom:1px solid var(--linie)}
+  .eckdaten div:last-child{border-bottom:0}
+  table{font-size:14px}
+  th,td{padding:12px 8px}
+  td:nth-child(2){white-space:normal;width:auto}
+  .kosten td:first-child,.kosten td:nth-child(2){overflow-wrap:anywhere;hyphens:auto}
+  .kosten th,.kosten td{padding:10px 6px}
+  .satz{font-size:18px}
+}
+</style>
+</head>
+<body class="wartet">
+
+<div class="rahmen">
+  <header class="hero">
+    <div>
+      <h1>So entsteht die Familienszene</h1>
+      <p class="satz">Sekunde 4 bis 18 aus Annas Video «Was erzählt die KI über dein Hotel?». Die Seite zeigt jeden Schritt, den Robert und Claude dafür in Higgsfield gemacht haben, in der Reihenfolge, in der er passiert. So läuft auch jedes weitere Video mit Menschen, Orten und Fahrzeugen.</p>
+      <div class="eckdaten">
+        <div><b>8</b><span>Einstellungen im Hochformat 9:16</span></div>
+        <div><b>6</b><span>Boards für Figuren, Hotel und Auto</span></div>
+        <div><b>38,72</b><span>Credits bis zu den Szenenbildern</span></div>
+      </div>
+    </div>
+    <div class="hero-bild"><img src="web/szene-2-klein.jpg" alt="Grandhotel am See, der grüne Kombi fährt die Auffahrt hoch" decoding="sync" data-erstbild></div>
+  </header>
+</div>
+
+<section id="ablauf">
+  <div class="rahmen">
+    <h2>Fünf Schritte</h2>
+    <p class="satz">Nach jedem Schritt schaut Robert drauf und gibt frei. Erst dann kostet der nächste Schritt Guthaben.</p>
+    <div class="schritte">
+      <a class="schritt" href="#s1"><span class="nr">01</span><h3>Szene beschreiben</h3><p>Was passiert, in welcher Reihenfolge, zu welchem Satz aus dem Off.</p><div class="fuss"><span class="punkt"></span>Freigabe Robert · 0 Credits</div></a>
+      <a class="schritt" href="#s2"><span class="nr">02</span><h3>Boards</h3><p>Je Figur, Ort und Fahrzeug eine Tafel, die festlegt, wie alles aussieht.</p><div class="fuss"><span class="punkt"></span>Freigabe Robert · 2 Credits je Board</div></a>
+      <a class="schritt" href="#s3"><span class="nr">03</span><h3>Szenenbilder</h3><p>Je Einstellung ein Standbild im Hochformat, mit den Boards als Vorlage.</p><div class="fuss"><span class="punkt"></span>Freigabe Robert · 2 Credits je Bild</div></a>
+      <a class="schritt" href="#s4"><span class="nr">04</span><h3>Clips</h3><p>Jedes Standbild wird zum Bewegtbild von 5 Sekunden.</p><div class="fuss"><span class="punkt"></span>Freigabe Robert · 7,5 Credits je Clip</div></a>
+      <a class="schritt" href="#s5"><span class="nr">05</span><h3>Schnitt</h3><p>Clips auf Annas Stimme legen, kürzen, Einblendung «Szene nachgestellt».</p><div class="fuss">Anna · 0 Credits</div></a>
+    </div>
+  </div>
+</section>
+
+<section id="s1" class="hell">
+  <div class="rahmen">
+    <span class="nr">SCHRITT 01</span>
+    <h2>Robert beschreibt die Szene</h2>
+    <p class="satz">Am Anfang steht eine Beschreibung in normalen Worten: was man sieht, in welcher Reihenfolge, wie es aussehen soll. Daraus entsteht der Szenenplan.</p>
+    <div class="zwei">
+      <div class="tafel">
+        <h3>Roberts Vorgabe</h3>
+        <p class="zitat">«Richtig cineastisch, im iPhone-Format, Höhe wie ein LinkedIn-Beitrag. 7, 8 Szenen: <em>Familie kommt mit dem Auto an, das Hotel, das Auto fährt die Auffahrt hoch, die Tür geht auf, der Fuss geht aus der Tür, kurz die Lobby, zur Rezeption, einchecken, Treppe hoch, ins Zimmer, Ausblick</em>: Parkplatz.»</p>
+        <p class="quelle">Dazu: Figuren mit festen Merkmalen, damit sie in jeder Szene gleich aussehen.</p>
+      </div>
+      <div class="tafel">
+        <h3>Annas Text aus dem Off</h3>
+        <p class="zitat">«Eine Familie plant ihre Ferien. Die Eltern fragen ChatGPT nach einem Hotel mit Ausblick, und die KI sagt: Hier haben alle Zimmer Seeblick. Voller Vorfreude reist die Familie an. Im Zimmer dann die Enttäuschung: Der Blick geht auf den Parkplatz.»</p>
+        <p class="quelle">Format 1080 × 1920, 14 Sekunden, 35-mm-Filmlook, warmes Abendlicht, ein Farbpunkt: der rote Rucksack der Tochter.</p>
+      </div>
+    </div>
+    <div class="plan">
+      <div><span class="zeit">1 · 0,0–2,5 s</span><h3>Abends auf dem Sofa, die Eltern von hinten, das Handy leuchtet</h3><p>Kamera: langsam von hinten heran</p><span class="off">«Eine Familie plant ihre Ferien …»</span></div>
+      <div><span class="zeit">2 · 2,5–4,5 s</span><h3>Das Grandhotel am See, der grüne Kombi fährt die Auffahrt hoch</h3><p>Kamera: weit, von oben</p><span class="off">«… alle Zimmer Seeblick.»</span></div>
+      <div><span class="zeit">3 · 4,5–6,0 s</span><h3>Autotür geht auf, ein Schuh setzt auf den Kies</h3><p>Kamera: tief am Boden, nah</p><span class="off">«Voller Vorfreude …»</span></div>
+      <div><span class="zeit">4 · 6,0–7,5 s</span><h3>Die Familie betritt die Lobby, von hinten</h3><p>Kamera: folgt hinter der Familie</p><span class="off">«… reist die Familie an.»</span></div>
+      <div><span class="zeit">5 · 7,5–9,0 s</span><h3>Rezeption: der Messingschlüssel 214 wird gereicht</h3><p>Kamera: nah, Hände im Bild</p><span class="off">Bild ohne Text, nur Annas Stimme läuft weiter</span></div>
+      <div><span class="zeit">6 · 9,0–10,5 s</span><h3>Die Tochter läuft die Treppe hoch, die Eltern mit Koffern dahinter</h3><p>Kamera: von unten die Treppe hinauf</p><span class="off">Bild ohne Text, nur Annas Stimme läuft weiter</span></div>
+      <div><span class="zeit">7 · 10,5–12,0 s</span><h3>Die Zimmertür geht auf, die Vorhänge sind zu</h3><p>Kamera: über die Schulter des Vaters</p><span class="off">«Im Zimmer dann …»</span></div>
+      <div><span class="zeit">8 · 12,0–14,0 s</span><h3>Vorhang auf: grauer Parkplatz hinter dem Hotel</h3><p>Kamera: von hinten über die Familie, steht still</p><span class="off">«… der Blick geht auf den Parkplatz.»</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="rahmen">
+    <span class="nr">SCHRITT 02</span>
+    <h2>Boards: so sieht alles aus</h2>
+    <p class="satz">Eine KI erzeugt jedes Bild neu. Ohne Vorlage hat die Mutter in Szene 2 ein anderes Gesicht als in Szene 6, und das Auto wechselt die Farbe. Die Boards legen das fest. Sie sind aufgebaut wie die Tafeln, die in einer Filmproduktion im Büro hängen, und gehen bei jedem Szenenbild als Vorlage mit. Zum Vergrössern auf ein Board klicken.</p>
+
+    <ul class="liste">
+      <li><b>Was auf ein Figuren-Board kommt</b>vorn, hinten, seitlich in voller Grösse · ein grosses Porträt im Licht des Films · drei Gesichtsausdrücke aus der Geschichte · drei Details für Nahaufnahmen · Farbfelder · Haare, Augen, Alter, Grösse, Rolle</li>
+      <li><b>Was auf ein Location-Board kommt</b>jede Ansicht, die im Video vorkommt, vom Weitwinkel bis zum Detail · Farbfelder der Materialien · Lichtregeln, zum Beispiel «innen warm und golden, der letzte Blick kalt und flach»</li>
+      <li><b>Was die Bilder echt aussehen lässt</b>eine echte Kamera und ein echter Film im Prompt (ARRI Alexa, Kodak Portra) · Gebrauchsspuren beschreiben: Moos auf der Treppe, ein schiefes Bild, Fältchen, lose Haare · hohe Qualitätsstufe, 2K</li>
+    </ul>
+
+    <p class="zwischen">Figuren</p>
+    <div class="raster3">
+      <div class="karte"><button data-gross="web/mutter-board.jpg"><img src="web/mutter-board-klein.jpg" alt="Board der Mutter" loading="lazy"></button><div class="text"><h3>Mutter, 38</h3><p>Schulterlange dunkelblonde Haare, blaue Augen. Haferbeige Strickjacke, weisse Bluse, salbeigrüne Leinenhose, braune Wildleder-Loafer.</p></div></div>
+      <div class="karte"><button data-gross="web/vater-board.jpg"><img src="web/vater-board-klein.jpg" alt="Board des Vaters" loading="lazy"></button><div class="text"><h3>Vater, 41</h3><p>Kurze mittelbraune Haare, braune Augen, Dreitagebart. Hellblaues Overshirt, weisses T-Shirt, beige Chinos, brauner Gürtel, weisse Sneaker.</p></div></div>
+      <div class="karte"><button data-gross="web/tochter-board.jpg"><img src="web/tochter-board-klein.jpg" alt="Board der Tochter" loading="lazy"></button><div class="text"><h3>Tochter, 8</h3><p>Lange hellblonde Haare, blaue Augen. Weisses Langarmshirt, Jeans-Latzhose, weisse Sneaker und der rote Rucksack, der einzige Farbpunkt im Film.</p></div></div>
+    </div>
+
+    <p class="zwischen">Hotel und Auto</p>
+    <div class="raster3">
+      <div class="karte"><button data-gross="web/hotel-aussen-board.jpg"><img src="web/hotel-aussen-board-klein.jpg" alt="Location-Board Hotel aussen" loading="lazy"></button><div class="text"><h3>Hotel aussen</h3><p>Seeblick, Auffahrt aus Autohöhe, Eingang mit Messinglaternen, Fassade im Detail, Terrasse, Fassade am Abend.</p></div></div>
+      <div class="karte"><button data-gross="web/hotel-innen-board.jpg"><img src="web/hotel-innen-board-klein.jpg" alt="Location-Board Hotel innen" loading="lazy"></button><div class="text"><h3>Hotel innen</h3><p>Lobby, Rezeption mit Schlüssel 214, Treppe, Flur, Zimmer mit geschlossenen Vorhängen, Fenster mit Blick auf den Parkplatz.</p></div></div>
+      <div class="karte"><button data-gross="web/auto-board.jpg"><img src="web/auto-board-klein.jpg" alt="Board des Autos" loading="lazy"></button><div class="text"><h3>Auto</h3><p>Dunkelgrüner Kombi ohne Marke in sieben Perspektiven: Ankunft, Seite, Kofferraum, Tür und Schuh, Rückbank, Rad auf Kies, Blick vom Balkon.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3" class="hell">
+  <div class="rahmen">
+    <span class="nr">SCHRITT 03</span>
+    <h2>Die acht Szenenbilder</h2>
+    <p class="satz">Jedes Bild entstand mit den Boards, die in der Einstellung vorkommen. Im Prompt steht jedes Mal, was aus welcher Vorlage genommen wird, zum Beispiel «nur Haare, Statur und Kleidung». Sonst zeichnet die KI die Tafel selbst nach.</p>
+    <div class="raster4">
+      <div class="szene"><button data-gross="web/szene-1.jpg"><img src="web/szene-1-klein.jpg" alt="Szene 1" loading="lazy"></button><div class="text"><span class="zeit">1 · 0,0–2,5 s</span><h3>Sofa, abends</h3><p>«Eine Familie plant ihre Ferien.»</p><span class="vorlagen">Vorlagen: Mutter, Vater</span></div></div>
+      <div class="szene"><button data-gross="web/szene-2.jpg"><img src="web/szene-2-klein.jpg" alt="Szene 2" loading="lazy"></button><div class="text"><span class="zeit">2 · 2,5–4,5 s</span><h3>Auffahrt</h3><p>«Hier haben alle Zimmer Seeblick.»</p><span class="vorlagen">Vorlagen: Hotel aussen, Auto</span></div></div>
+      <div class="szene"><button data-gross="web/szene-3.jpg"><img src="web/szene-3-klein.jpg" alt="Szene 3" loading="lazy"></button><div class="text"><span class="zeit">3 · 4,5–6,0 s</span><h3>Schuh auf Kies</h3><p>«Voller Vorfreude …»</p><span class="vorlagen">Vorlagen: Auto, Vater</span></div></div>
+      <div class="szene"><button data-gross="web/szene-4.jpg"><img src="web/szene-4-klein.jpg" alt="Szene 4" loading="lazy"></button><div class="text"><span class="zeit">4 · 6,0–7,5 s</span><h3>Lobby</h3><p>«… reist die Familie an.»</p><span class="vorlagen">Vorlagen: Hotel innen, Mutter, Vater, Tochter</span></div></div>
+      <div class="szene"><button data-gross="web/szene-5.jpg"><img src="web/szene-5-klein.jpg" alt="Szene 5" loading="lazy"></button><div class="text"><span class="zeit">5 · 7,5–9,0 s</span><h3>Rezeption</h3><p>Der Schlüssel 214 wird gereicht.</p><span class="vorlagen">Vorlagen: Hotel innen, Vater</span></div></div>
+      <div class="szene"><button data-gross="web/szene-6.jpg"><img src="web/szene-6-klein.jpg" alt="Szene 6" loading="lazy"></button><div class="text"><span class="zeit">6 · 9,0–10,5 s</span><h3>Treppe</h3><p>Die Tochter läuft voraus.</p><span class="vorlagen">Vorlagen: Hotel innen, Tochter, Mutter, Vater</span></div></div>
+      <div class="szene"><button data-gross="web/szene-7.jpg"><img src="web/szene-7-klein.jpg" alt="Szene 7" loading="lazy"></button><div class="text"><span class="zeit">7 · 10,5–12,0 s</span><h3>Zimmertür</h3><p>«Im Zimmer dann …»</p><span class="vorlagen">Vorlagen: Hotel innen, Vater</span></div></div>
+      <div class="szene"><button data-gross="web/szene-8.jpg"><img src="web/szene-8-klein.jpg" alt="Szene 8" loading="lazy"></button><div class="text"><span class="zeit">8 · 12,0–14,0 s</span><h3>Parkplatz</h3><p>«… der Blick geht auf den Parkplatz.»</p><span class="vorlagen">Vorlagen: Hotel innen, Mutter, Vater, Tochter</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="rahmen">
+    <span class="nr">SCHRITT 04 · ALS NÄCHSTES</span>
+    <h2>Aus Bildern werden Clips</h2>
+    <p class="satz">Jedes Szenenbild ist das erste Bild seines Clips. Modell: Kling 3.0 in der Stufe «pro», 5 Sekunden, ohne Ton, Hochformat. Ein Clip kostet laut Vorschau 7,5 Credits, alle acht zusammen 60 Credits. Im Schnitt wird jeder Clip auf seine Zeit gekürzt.</p>
+    <div class="regeln">
+      <div><h3>Nur die Bewegung beschreiben</h3><p>Das Standbild ist schon da. Der Prompt sagt nur, was sich bewegt und wie die Kamera fährt: «die Tür schwingt auf, die Kamera fährt langsam tiefer».</p></div>
+      <div><h3>Keine Verneinungen</h3><p>Die Modelle zeichnen jedes Wort. «no people» erzeugt Menschen. Nur beschreiben, was zu sehen sein soll.</p></div>
+      <div><h3>Jeden Clip ansehen</h3><p>Vor dem Schnitt jeden Clip Bild für Bild prüfen: Gesichter, Hände, Schrift, springende Gegenstände. Ein misslungener Clip wird neu erzeugt.</p></div>
+      <div><h3>Nahtlose Übergänge</h3><p>Soll ein Clip ohne Schnitt an den vorigen anschliessen, startet er auf dem echten letzten Bild des vorigen Clips. Bei harten Schnitten wie hier braucht es das nicht.</p></div>
+      <div><h3>Schrift im Bild prüfen</h3><p>Die KI schreibt gern echte Hotelnamen über Eingänge. Jedes Bild und jeder Clip wird darauf geprüft, Eingänge werden ohne Schrift beschrieben.</p></div>
+      <div><h3>Kontostand nach jedem Lauf</h3><p>Vor jedem Lauf den Preis schätzen lassen, danach den echten Kontostand ansehen. Abgerechnet wird manchmal weniger als die Vorschau.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="s5" class="hell">
+  <div class="rahmen">
+    <span class="nr">SCHRITT 05</span>
+    <h2>Schnitt</h2>
+    <p class="satz">Die acht Clips kommen unter Annas Aufnahme und werden auf die Zeiten aus dem Szenenplan gekürzt. Unten links läuft die Einblendung «Szene nachgestellt» mit, sie wird im Schnitt gesetzt. Ausgabe 1080 × 1920.</p>
+  </div>
+</section>
+
+<section id="naechstes">
+  <div class="rahmen">
+    <h2>Ablauf für das nächste Video</h2>
+    <p class="satz">So ist diese Szene gelaufen. Kommt ein neues Video mit Menschen oder Orten, gehen dieselben Schritte in dieser Reihenfolge.</p>
+    <ol class="check">
+      <li><b>Skript mit Zeiten</b>Text aus dem Off mit Sekunden, wo welche Szene hinkommt.</li>
+      <li><b>Szene in Worten</b>Was man sieht, in welcher Reihenfolge, welches Format. Daraus der Szenenplan mit Kamera und Zeiten.</li>
+      <li><b>Boards</b>Je Figur, Ort und Fahrzeug ein Board. Gesicht und Kleidung zuerst einzeln, dann das Board.</li>
+      <li><b>Freigabe der Boards</b>Robert schaut drauf. Gefällt ein Gesicht nicht, wird es an dieser Stelle neu gemacht.</li>
+      <li><b>Szenenbilder</b>Je Einstellung ein Standbild mit den passenden Boards als Vorlage.</li>
+      <li><b>Freigabe der Szenenbilder</b>Robert wählt aus oder lässt einzelne Bilder neu machen.</li>
+      <li><b>Clips</b>Jedes freigegebene Bild wird zum Clip, jeder Clip wird vor dem Schnitt geprüft.</li>
+      <li><b>Schnitt</b>Clips auf die Stimme legen, kürzen, Einblendungen setzen, ausgeben.</li>
+    </ol>
+
+    <table class="kosten">
+      <thead><tr><th>Schritt</th><th>Was</th><th>Credits</th></tr></thead>
+      <tbody>
+        <tr><td>Gesichter</td><td>drei Figuren, zwei Runden</td><td>0,72</td></tr>
+        <tr><td>Kleidung</td><td>Mutter und Vater flach ausgelegt</td><td>3,00</td></tr>
+        <tr><td>Erste Figurenblätter, Auto, Hotel</td><td>einfache Fassung, danach durch die Boards ersetzt</td><td>5,00</td></tr>
+        <tr><td>Boards</td><td>sechs Boards in hoher Qualität, Auto-Board einmal neu</td><td>14,00</td></tr>
+        <tr><td>Szenenbilder</td><td>acht Bilder im Hochformat</td><td>16,00</td></tr>
+        <tr class="summe"><td>Bis hier</td><td></td><td>38,72</td></tr>
+        <tr><td>Clips</td><td>acht Clips je 5 Sekunden, laut Vorschau</td><td>60,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="rahmen">
+    Stand 17.12.2026 · Alle Dateien liegen in <code>_Videos/ki-video-hotel/szene-1-higgsfield/</code>: <code>boards/</code> in voller Auflösung, <code>szenen/</code>, Szenenplan in <code>SKRIPT.md</code>, Anleitung in <code>ANLEITUNG-FUER-ANNA.md</code>.
+  </div>
+</footer>
+
+<div class="gross" id="gross"><img alt=""></div>
+
+<script>
+(function(){
+  var b=document.body,ersteBilder=[].slice.call(document.querySelectorAll('[data-erstbild]')),offen=ersteBilder.length;
+  function zeigen(){b.classList.remove('wartet');b.classList.add('da')}
+  if(!offen)zeigen();
+  ersteBilder.forEach(function(i){if(i.complete){if(--offen===0)zeigen()}else{i.addEventListener('load',function(){if(--offen===0)zeigen()});i.addEventListener('error',function(){if(--offen===0)zeigen()})}});
+  setTimeout(zeigen,2500);
+  var teile=document.querySelectorAll('section h2, section .satz, .schritt, .plan>div, .tafel, .karte, .szene, .liste li, .regeln>div, .check li, .kosten');
+  var rest=[].slice.call(teile);
+  rest.forEach(function(t,i){t.classList.add('auftritt');t.style.transitionDelay=((i%4)*70)+'ms'});
+  function pruefen(){
+    var h=window.innerHeight*0.94;
+    rest=rest.filter(function(t){if(t.getBoundingClientRect().top<h){t.classList.add('sichtbar');return false}return true});
+    if(!rest.length){window.removeEventListener('scroll',pruefen);clearInterval(uhr)}
+  }
+  window.addEventListener('scroll',pruefen,{passive:true});
+  window.addEventListener('resize',pruefen);
+  var uhr=setInterval(pruefen,250);
+  pruefen();
+  var g=document.getElementById('gross'),gi=g.querySelector('img');
+  document.querySelectorAll('[data-gross]').forEach(function(k){k.addEventListener('click',function(){gi.src=k.getAttribute('data-gross');gi.alt=k.querySelector('img').alt;g.classList.add('auf')})});
+  g.addEventListener('click',function(){g.classList.remove('auf')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')g.classList.remove('auf')});
+})();
+</script>
+</body>
+</html>
