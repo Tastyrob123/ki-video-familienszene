@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Familienszene · KI-Video</title>
+<meta name="robots" content="noindex">
+<style>
+html,body{margin:0;height:100%;background:#000}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.film{position:relative;height:100vh;height:100dvh;aspect-ratio:9/16;max-width:100vw}
+video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.start{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);transition:opacity .4s}
+.start span{width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.55);display:grid;place-items:center}
+.start span::after{content:"";margin-left:6px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.start.weg{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="film">
+  <video id="v" src="kino-ohne-stimme.mp4?v=1" poster="poster.jpg?v=5" playsinline preload="auto"></video>
+  <button class="start" id="start" aria-label="Video abspielen"><span></span></button>
+</div>
+<script>
+var v=document.getElementById('v'),b=document.getElementById('start');
+b.addEventListener('click',function(){v.currentTime=0;v.play();b.classList.add('weg')});
+v.addEventListener('click',function(){if(v.paused){v.play()}else{v.pause()}});
+v.addEventListener('ended',function(){b.classList.remove('weg')});
+</script>
+</body>
+</html>
